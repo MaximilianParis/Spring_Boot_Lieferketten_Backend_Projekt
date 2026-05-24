@@ -12,11 +12,11 @@ import pAnwendung.Entitäten.Customer;
 import pAnwendung.Entitäten.Pickup_Station;
 import pAnwendung.Entitäten.Product;
 import pAnwendung.Entitäten.Product_Order;
-import pAnwendung.Repositorys.Pickup_Station_Distance_Repository;
 import pAnwendung.Repositorys.Pickup_Station_Distance_Repository.StationDistanceDto;
 
 /**
- *
+ * Das ist ein Interface für die Service Schicht. Hier sind alle Methoden für die Controller angegeben.
+ * Durch das Interface lässt sich die Service Schicht unabhängig vom Controller verändern.
  * @author maxim
  */
 public interface Service_Interface {

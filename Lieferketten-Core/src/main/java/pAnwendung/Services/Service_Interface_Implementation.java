@@ -17,6 +17,11 @@ import pAnwendung.Repositorys.Pickup_Station_Distance_Repository.StationDistance
 /**
  *
  * @author maxim
+ * 
+ * Diese Klasse implementiert das Service_Interface. Diese ist in 5 Unterklassen aufgeteilt.
+ * Dabei gibt es pro Controller eine auf diesen zugeschnittenen Service, welcher von dieser Klasse
+ * aufgerufen wird. Damit kann für jeden Controller eine individuelle Lösung implementiert werden
+ * und die Logik wird verteilt.
  */
 @Service
 public class Service_Interface_Implementation implements Service_Interface {

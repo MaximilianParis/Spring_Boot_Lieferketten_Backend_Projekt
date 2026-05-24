@@ -23,7 +23,12 @@ import pAnwendung.Services.Service_Interface;
 /**
  *
  * @author maxim
+ * 
+ * Hier ist ein Controller implementiert für die Operationen Get,Post,Delete für Produkte.
+ * Dieser Hängt von der Service Schicht service_interface ab. Dabei wird die meiste Logik
+ * auf die Service Schicht abgeschoben. So ist der Controller unabhängig vom Service.
  */
+
 @RestController
 @RequestMapping("/products")
 public class Controller_Product {
@@ -34,6 +39,14 @@ public class Controller_Product {
         this.service_interface = service_interface;
     }
     
+   
+    /**
+     * Die Methode sucht nach einem Produkt, dieses ist über die PathVariable requestedId
+     * im Pfad spezifiziert und gibt dieses zurück.
+     * @param requestedId id von einem Produkt.
+     * @return Falls die requestedId exitsiert wird das Produkt zurückgegeben mit Status ok sonst
+     * wird notFound zurückgegeben.
+     */
     @GetMapping("/{requestedId}")
     private ResponseEntity<Product> find_By_Id(@PathVariable Long requestedId) {
         Product produkt = service_interface.find_By_Id_Product(requestedId);
@@ -43,7 +56,11 @@ public class Controller_Product {
             return ResponseEntity.notFound().build();
         }
     }
-    
+     
+    /**
+     * Hier werden alle Produkte zurückgegeben.
+     * @return Alle Prdoukte mit ok, falls kein Produkt existiert gibt es noContent zurück.
+     */
      @GetMapping("")
     private ResponseEntity<Iterable<Product>> get_All() {
         Iterable<Product>Products=service_interface.get_All_Product();
@@ -53,7 +70,12 @@ public class Controller_Product {
             return ResponseEntity.noContent().build();
         }
     }
-
+/**
+ * Diese Methode lässt sich ein Produkt von der Service Schicht erstellen und schickt dieses an den Client.
+ * @param new_product Neues Produkt Objekt in welchem die Parameter Preis und Name anzugeben sind.
+ * @param ucb Das ist ein Uri Builder, damit der CLient später das Produkt Abfragen kann wird der Pfad in die Antwort der Methode eingefügt.
+ * @return Status created mit dem Ort des neuen Produktes.
+ */
     @PostMapping
     private ResponseEntity<Void> create_Product(@RequestBody Product new_product, UriComponentsBuilder ucb) {
         Long id = service_interface.create_Product_Product(new_product);
@@ -64,7 +86,14 @@ public class Controller_Product {
         return ResponseEntity.created(location_of_new_product).build();
     }
     
-     @DeleteMapping("/{requestedId}")
+    /**
+     * Mit dieser Funktion lassen sich Produkte loeschen.
+     * @param requestedId id von einem Produkt.
+     * @return gibt noContent zurück falls es ein produkt mit der Nummer gibt, sonst wird der Client darüber informiert,
+     * dass es kein Produkt mit der Nummer gibt.
+     */
+    
+    @DeleteMapping("/{requestedId}")
     private ResponseEntity<Void> delete_By_Id(@PathVariable Long requestedId) {
                
         if (service_interface.delete_By_Id_Product(requestedId)) {

@@ -12,23 +12,47 @@ import pAnwendung.Repositorys.Pickup_Station_Distance_Repository;
 import pAnwendung.Repositorys.Pickup_Station_Distance_Repository.StationDistanceDto;
 
 /**
+ * Dieser Service berechnet die optimale Route zwischen den Abholstationen.
+ * Er lädt die Distanzdaten aus der Datenbank, baut eine Adjazenzmatrix auf 
+ * und löst das Traveling-Salesman-Problem (TSP) über eine Algorithmen-Klasse.
  *
  * @author maxim
  */
 @Service
 public class Service_Route_Calculator {
 
+    /** Repository für den Zugriff auf die Distanzdaten zwischen den Stationen. */
     private final Pickup_Station_Distance_Repository pickup_station_distance_repository;
 
+    /**
+     * Konstruktor für die DI (Dependency Injection) des Distanz-Repositories.
+     *
+     * @param pickup_station_distance_repository das Repository für Stationsdistanzen
+     */
     public Service_Route_Calculator(Pickup_Station_Distance_Repository pickup_station_distance_repository) {
         this.pickup_station_distance_repository = pickup_station_distance_repository;
     }
 
+    /**
+     * Ruft den vollständigen Graphen aller relevanten Stationsdistanzen ab.
+     *
+     * @return eine Liste von DTOs, die die Distanzen zwischen Stationspaaren repräsentieren
+     */
     public List<StationDistanceDto> get_Graph() {
         List<StationDistanceDto> stations = pickup_station_distance_repository.findRelevantDistances();
         return stations;
     }
 
+    /**
+     * Berechnet die optimale Rundreise (TSP) über alle relevanten Abholstationen.
+     * 
+     * Die Methode transformiert die flache Liste aus der Datenbank in eine quadratische 
+     * Distanzmatrix, übergibt diese an den TSP-Solver und transformiert die resultierenden 
+     * Indizes wieder zurück in die echten Stationsnummern.
+     * 
+     *
+     * @return eine Liste von Ganzzahlen (IDs/Stationsnummern), die die optimale Reihenfolge der Route darstellen
+     */
     public List<Integer> calculate_Route() {
         List<StationDistanceDto> stations = pickup_station_distance_repository.findRelevantDistances();
         if (!stations.isEmpty()) {
@@ -38,18 +62,21 @@ public class Service_Route_Calculator {
             Long cur_station = stations.get(0).stationA();
             int size = stations.size();
 
+            // Bestimmung der Anzahl der eindeutigen Stationen (n)
             for (int i = 0; i < size; i++, n++) {
                 if (!stations.get(i).stationA().equals(cur_station)) {
                     break;
                 }
             }
 
+            // Mapping-Array für die Rücktransformation von Matrix-Indizes zu echten IDs
             int[] backtransform = new int[n];
             backtransform[0] = stations.get(0).stationA().intValue();
             for (int i = 0; i < n - 1; i++) {
                 backtransform[i + 1] = stations.get(i).stationB().intValue();
             }
 
+            // Erstellung der symmetrischen Distanzmatrix für den TSP-Algorithmus
             int[][] matrix = new int[n][n];
 
             for (int i = 0, index = 0; i < n; i++) {
@@ -61,8 +88,10 @@ public class Service_Route_Calculator {
 
             }
 
+            // Ausführen des TSP-Solvers
             int[] path = Algorithms.tsp_solver(matrix, n);
 
+            // Rücktransformation der berechneten Pfad-Indizes in reale Stationsnummern
             for (int i = 1; i <= n + 1; i++) {
                 path[i] = backtransform[path[i]];
             }

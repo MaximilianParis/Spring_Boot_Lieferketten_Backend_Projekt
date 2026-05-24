@@ -18,9 +18,18 @@ import pAnwendung.Entitäten.Pickup_Station;
 import pAnwendung.Services.Service_Interface;
 
 
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 /**
  *
  * @author maxim
+ *
+ * Hier ist ein Controller implementiert für die Operationen Get,Post,Delete für
+ * Stationen. Dieser Hängt von der Service Schicht service_interface ab. Dabei
+ * wird die meiste Logik auf die Service Schicht abgeschoben. So ist der
+ * Controller unabhängig vom Service.
  */
 @RestController
 @RequestMapping("/pickup_stations")
@@ -32,7 +41,14 @@ public class Controller_Pickup_Station {
 
         this.service_interface = service_interface;
     }
-
+ /**
+     * Die Methode sucht nach einer Station, diese ist über die PathVariable
+     * requestedId im Pfad spezifiziert und gibt diese zurück.
+     *
+     * @param requestedId id von einer Station.
+     * @return Falls die requestedId exitsiert wird die Station zurückgegeben
+     * mit Status ok sonst wird notFound zurückgegeben.
+     */
     @GetMapping("/{requestedId}")
     private ResponseEntity<Pickup_Station> find_By_Id(@PathVariable Long requestedId) {
         Pickup_Station pickup_station = service_interface.find_By_Id_Pickup_Station(requestedId);
@@ -43,7 +59,12 @@ public class Controller_Pickup_Station {
             return ResponseEntity.notFound().build();
         }
     }
-
+ /**
+     * Hier werden alle Stationen zurückgegeben.
+     *
+     * @return Alle Bestellungen mit ok, falls keine Station existiert gibt
+     * es noContent zurück.
+     */
     @GetMapping("")
     private ResponseEntity<Iterable<Pickup_Station>> get_All() {
         Iterable<Pickup_Station> pickup_stations = service_interface.get_All_Pickup_Station();
@@ -53,7 +74,18 @@ public class Controller_Pickup_Station {
             return ResponseEntity.noContent().build();
         }
     }
-
+  /**
+     * Diese Methode lässt sich eine Station von der Service Schicht
+     * erstellen und schickt diese an den Client. Dabei wird nur die Nummer der
+     * Station von der Service Schicht an den Controller übergeben, so weiß
+     * der Controller so wenig wie möglich über die Service Schicht.
+     *
+     * @param new_order_request_dto Neues objekt vom Typ Station welches den Namen angibt.
+     * @param ucb Das ist ein Uri-Builder. Damit der Client später die
+     * Station abfragen kann, wird der Pfad in die Antwort der Methode
+     * eingefügt.
+     * @return Status created mit dem Ort der neuen Station.
+     */
     @PostMapping
     private ResponseEntity<Void> create_Pickup_Station(@RequestBody Pickup_Station new_pickup_station, UriComponentsBuilder ucb) {
         Long id = service_interface.create_Pickup_Station_Pickup_Station(new_pickup_station);
@@ -64,7 +96,14 @@ public class Controller_Pickup_Station {
                 .toUri();
         return ResponseEntity.created(location_of_new_product).build();
     }
-
+  /**
+     * Mit dieser Funktion lassen sich Stationen löschen.
+     *
+     * @param requestedId id von einer Bestellung.
+     * @return gibt noContent zurück falls es eine Stationen mit der Nummer
+     * gibt, sonst wird der Client darüber informiert, dass es keine Stationen
+     * mit der Nummer gibt.
+     */
     @DeleteMapping("/{requestedId}")
     private ResponseEntity<Void> delete_By_Id(@PathVariable Long requestedId) {
 

@@ -14,7 +14,10 @@ import org.springframework.data.repository.CrudRepository;
 
 
 
-
+/**
+ * CRUD Repo für Produkte.
+ * @author maxim
+ */
 public interface Product_Repository extends CrudRepository<Product, Long>{
     
 }

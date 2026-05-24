@@ -9,7 +9,7 @@ import pAnwendung.Entitäten.Product_Order;
 
 
 /**
- *
+ * CRUD Repo für Bestellungen.
  * @author maxim
  */
 public interface Product_Order_Repository extends CrudRepository<Product_Order, Long>{

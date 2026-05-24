@@ -17,10 +17,13 @@ import org.springframework.web.util.UriComponentsBuilder;
 import pAnwendung.Entitäten.Product_Order;
 import pAnwendung.Services.Service_Interface;
 
-
 /**
  *
  * @author maxim
+ * 
+ * Hier ist ein Controller implementiert für die Operationen Get,Post,Delete für Bestellungen von Kunden.
+ * Dieser Hängt von der Service Schicht service_interface ab. Dabei wird die meiste Logik
+ * auf die Service Schicht abgeschoben. So ist der Controller unabhängig vom Service.
  */
 @RestController
 @RequestMapping("/product_orders")
@@ -36,7 +39,13 @@ public class Controller_Product_Order {
         this.service_interface = service_interface;
 
     }
-
+    /**
+     * Die Methode sucht nach einer Bestellung, dieses ist über die PathVariable requestedId
+     * im Pfad spezifiziert und gibt dieses zurück.
+     * @param requestedId id von einer Bestellung.
+     * @return Falls die requestedId exitsiert wird die Bestellung zurückgegeben mit Status ok sonst
+     * wird notFound zurückgegeben.
+     */
     @GetMapping("/{requestedId}")
     private ResponseEntity<Product_Order> find_By_Id(@PathVariable Long requestedId) {
         Product_Order product_order = service_interface.find_By_Id_Product_Order(requestedId);
@@ -46,7 +55,10 @@ public class Controller_Product_Order {
             return ResponseEntity.notFound().build();
         }
     }
-
+     /**
+     * Hier werden alle Bestellungen zurückgegeben.
+     * @return Alle Bestellungen mit ok, falls keine Bestellung existiert gibt es noContent zurück.
+     */
     @GetMapping("")
     private ResponseEntity<Iterable<Product_Order>> get_All() {
         Iterable<Product_Order> Product_Orders = service_interface.get_All_Product_Order();
@@ -56,7 +68,14 @@ public class Controller_Product_Order {
             return ResponseEntity.noContent().build();
         }
     }
-
+/**
+ * Diese Methode lässt sich eine Bestellung von der Service Schicht erstellen und schickt diese an den Client.
+ * Dabei wird nur die Nummer der Bestellung von der Service Schicht an den Controller übergeben, so weiß der Controller
+ * so wenig wie möglich über die Service Schicht.
+ * @param new_order_request_dto Neues Objekt welches den Kunden und das bestellte Produkt angibt.
+ * @param ucb Das ist ein Uri-Builder. Damit der Client später die Bestellung abfragen, kann wird der Pfad in die Antwort der Methode eingefügt.
+ * @return Status created mit dem Ort der neuen Bestellung.
+ */
     @PostMapping
     private ResponseEntity<Void> create_Product_Order(@RequestBody OrderRequestDto new_order_request_dto, UriComponentsBuilder ucb) {
         Long id = service_interface.create_Product_Order_Product_Order(new_order_request_dto);
@@ -73,6 +92,13 @@ public class Controller_Product_Order {
         }
 
     }
+    
+     /**
+     * Mit dieser Funktion lassen sich Bestellungen loeschen.
+     * @param requestedId id von einer Bestellung.
+     * @return gibt noContent zurück falls es eine Bestellung mit der Nummer gibt, sonst wird der Client darüber informiert,
+     * dass es keine Bestellung mit der Nummer gibt.
+     */
 
     @DeleteMapping("/{requestedId}")
     private ResponseEntity<Void> delete_By_Id(@PathVariable Long requestedId) {

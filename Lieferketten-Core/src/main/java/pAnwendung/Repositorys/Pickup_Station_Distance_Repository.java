@@ -11,7 +11,7 @@ import pAnwendung.Entitäten.Pickup_Station_Distance;
 
 
 /**
- *
+ * CRUD Repo für Verbindungen von Stationen.
  * @author maxim
  */
 public interface Pickup_Station_Distance_Repository extends CrudRepository<Pickup_Station_Distance, Long>{
@@ -21,7 +21,11 @@ public interface Pickup_Station_Distance_Repository extends CrudRepository<Picku
         Long stationB,
         Integer distance
 ) {}
-    
+    /**
+     * Gibt alle Kanten eines Subgraphen der STationen wieder.
+     * Der Subgraph enthält nur Stationen bei denen eine Bestellung vorliegt.
+     * @return Kanten des Subgraphen.
+     */
   @Query("""
     SELECT
         psd.stationA.station_number,

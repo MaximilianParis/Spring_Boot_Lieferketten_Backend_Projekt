@@ -17,9 +17,18 @@ import org.springframework.web.util.UriComponentsBuilder;
 import pAnwendung.Entitäten.Customer;
 import pAnwendung.Services.Service_Interface;
 
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 /**
  *
  * @author maxim
+ *
+ * Hier ist ein Controller implementiert für die Operationen Get,Post,Delete für
+ * Kunden. Dieser Hängt von der Service Schicht service_interface ab. Dabei
+ * wird die meiste Logik auf die Service Schicht abgeschoben. So ist der
+ * Controller unabhängig vom Service.
  */
 @RestController
 @RequestMapping("/customers")
@@ -35,7 +44,14 @@ public class Controller_Customer {
         this.service_interface = service_interface;
 
     }
-
+/**
+     * Die Methode sucht nach einem Kunden, diese ist über die PathVariable
+     * requestedId im Pfad spezifiziert und gibt diesen zurück.
+     *
+     * @param requestedId id von einem Kunden.
+     * @return Falls die requestedId exitsiert wird der Kunden zurückgegeben
+     * mit Status ok sonst wird notFound zurückgegeben.
+     */
     @GetMapping("/{requestedId}")
     private ResponseEntity<Customer> find_By_Id(@PathVariable Long requestedId) {
         Customer customer = service_interface.find_By_Id_Customer(requestedId);
@@ -45,7 +61,12 @@ public class Controller_Customer {
             return ResponseEntity.notFound().build();
         }
     }
-
+/**
+     * Hier werden alle Kunden zurückgegeben.
+     *
+     * @return Alle Bestellungen mit ok, falls keine Kunde existiert gibt
+     * es noContent zurück.
+     */
     @GetMapping("")
     private ResponseEntity<Iterable<Customer>> get_All() {
         Iterable<Customer> Customers = service_interface.get_All_Customer();
@@ -55,7 +76,19 @@ public class Controller_Customer {
             return ResponseEntity.noContent().build();
         }
     }
-
+ /**
+     * Diese Methode lässt sich einen Kunden von der Service Schicht
+     * erstellen und schickt diesen an den Client. Dabei wird nur die Nummer des
+     * Kunden von der Service Schicht an den Controller übergeben, so weiß
+     * der Controller so wenig wie möglich über die Service Schicht.
+     *
+     * @param new_order_request_dto objekt welches den Namen des Kunden und die zugehörige Station zum Abholen von
+     * Bestellungen angibt.
+     * @param ucb Das ist ein Uri-Builder. Damit der Client später den
+     * Kunden abfragen kann, wird der Pfad in die Antwort der Methode
+     * eingefügt.
+     * @return Status created mit dem Ort des neuen Kunden.
+     */
     @PostMapping
     private ResponseEntity<Void> create_Customer(@RequestBody CustomerRequestDto new_customer_dto, UriComponentsBuilder ucb) {
         Long id = service_interface.create_Customer_Customer(new_customer_dto);
@@ -71,7 +104,14 @@ public class Controller_Customer {
         }
 
     }
-
+/**
+     * Mit dieser Funktion lassen sich Kunden löschen.
+     *
+     * @param requestedId id von einem Kunden.
+     * @return gibt noContent zurück falls es einen Kunden mit der Nummer
+     * gibt, sonst wird der Client darüber informiert, dass es keine Kunden
+     * mit der Nummer gibt.
+     */
     @DeleteMapping("/{requestedId}")
     private ResponseEntity<Void> delete_By_Id(@PathVariable Long requestedId) {
 
