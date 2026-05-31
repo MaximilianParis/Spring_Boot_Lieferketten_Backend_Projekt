@@ -24,6 +24,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import pAnwendung.Controller.Controller_Product_Order.OrderRequestDto;
+import pAnwendung.Controller.Controller_Product_Order.OrderResponseDto;
 import pAnwendung.Entitäten.Customer;
 import pAnwendung.Entitäten.Pickup_Station;
 import pAnwendung.Entitäten.Product;
@@ -63,16 +65,7 @@ public class REST_Product_Order_Test {
     /** Wandelt Java-Objekte in JSON um bzw. liest JSON ein. */
     @Autowired
     private ObjectMapper objectMapper;
-    
-    /**
-     * Lokales Datentransferobjekt (DTO) zur Modellierung von Bestellanfragen im Integrationstest.
-     *
-     * @param client_number           die ID bzw. Nummer des bestellenden Kunden
-     * @param ordered_product_number  die ID bzw. Nummer des ausgewählten Produkts
-     */
-     public record OrderRequestDto(Long client_number, Long ordered_product_number) {
-
-    }
+            
 
     /**
      * Testet die HTTP GET-Anfrage für eine spezifische Bestellung anhand ihrer ID.
@@ -119,31 +112,40 @@ public class REST_Product_Order_Test {
 
         // Setup Testdaten für die erste Bestellung
         Product product = new Product(10.0, "Milch");
+        product.setProduct_number(1L);
         Pickup_Station pickup_station = new Pickup_Station("Haltern am See");
         Customer customer = new Customer("Michi", pickup_station);
+        customer.setCustomer_number(1L);
         Product_Order po1 = new Product_Order(customer, product);
         po1.setOrder_number(1L);
+        OrderResponseDto responsedto1=new OrderResponseDto(po1.getOrder_number(),customer.getCustomer_number(),po1.getOrder_number());
+        
         
         // Setup Testdaten für die zweite Bestellung
         Product product1 = new Product(10.0, "Käse");
+        product1.setProduct_number(2L);
         Pickup_Station pickup_station1 = new Pickup_Station("Dülmen");
         Customer customer1 = new Customer("Bob", pickup_station1);
+        customer1.setCustomer_number(2L);
         Product_Order po2 = new Product_Order(customer1, product1);
         po2.setOrder_number(2L);
+        OrderResponseDto responsedto2=new OrderResponseDto(po2.getOrder_number(),customer1.getCustomer_number(),po2.getOrder_number());
+        
+        
 
         // Mocking: Repositories liefern die vordefinierten Bestellungen
-        when(repo.findAll()).thenReturn(List.of(po1, po2));
+        when(repo.findAllOrders()).thenReturn(List.of(responsedto1, responsedto2));
 
         // GET-Anfrage senden und Werte tiefgreifend per jsonPath prüfen
         mockMvc.perform(get("/product_orders"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 // Erste Bestellung auswerten (Index 0)
-                .andExpect(jsonPath("$[0].client.name").value("Michi"))
-                .andExpect(jsonPath("$[0].ordered_product.product_name").value("Milch"))
+                .andExpect(jsonPath("$[0].client_number").value(customer.getCustomer_number()))
+                .andExpect(jsonPath("$[0].ordered_product_number").value(product.getProduct_number()))
                 // Zweite Bestellung auswerten (Index 1)
-                .andExpect(jsonPath("$[1].client.name").value("Bob"))
-                .andExpect(jsonPath("$[1].ordered_product.product_name").value("Käse"));
+                .andExpect(jsonPath("$[1].client_number").value(customer1.getCustomer_number()))
+                .andExpect(jsonPath("$[1].ordered_product_number").value(product1.getProduct_number()));
     }
 
     /**

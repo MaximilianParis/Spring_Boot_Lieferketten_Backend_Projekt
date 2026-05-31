@@ -14,37 +14,47 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Repräsentiert die JPA-Entität eines Kunden (Customer) im System.
- * Ein Kunde besitzt einen Namen, eine zugeordnete Standard-Abholstation 
- * und eine Liste von getätigten Produktbestellungen.
+ * Repräsentiert die JPA-Entität eines Kunden (Customer) im System. Ein Kunde
+ * besitzt einen Namen, eine zugeordnete Standard-Abholstation und eine Liste
+ * von getätigten Produktbestellungen.
  *
  * @author maxim
- * 
+ *
  */
 @Entity
 public class Customer {
-    
-    /** Der Name des Kunden. */
+
+    /**
+     * Der Name des Kunden.
+     */
     private String name;
-    
-    /** Die eindeutige Kundennummer (Primärschlüssel), die automatisch generiert wird. */
+
+    /**
+     * Die eindeutige Kundennummer (Primärschlüssel), die automatisch generiert
+     * wird.
+     */
     @Id
     @GeneratedValue
     private Long customer_number;
-    
-    /** Die dem Kunden primär zugeordnete Abholstation für Bestellungen. */
+
+    /**
+     * Die dem Kunden primär zugeordnete Abholstation für Bestellungen.
+     */
     @ManyToOne
     private Pickup_Station order_pickup_station;
-    
-    /** Die Liste aller vom Kunden getätigten Bestellungen mit kaskadierendem Löschen/Speichern. */
+
+    /**
+     * Die Liste aller vom Kunden getätigten Bestellungen mit kaskadierendem
+     * Löschen/Speichern.
+     */
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
     private List<Product_Order> order_list;
 
     /**
-     * Konstruktor zur Erstellung eines neuen Kunden mit Name und zugeordneter Abholstation.
-     * Initialisiert zudem die leere Bestellliste.
+     * Konstruktor zur Erstellung eines neuen Kunden mit Name und zugeordneter
+     * Abholstation. Initialisiert zudem die leere Bestellliste.
      *
-     * @param name                 der Name des Kunden
+     * @param name der Name des Kunden
      * @param order_pickup_station die zugewiesene Abholstation
      */
     public Customer(String name, Pickup_Station order_pickup_station) {
@@ -52,7 +62,13 @@ public class Customer {
         this.order_pickup_station = order_pickup_station;
         this.order_list = new ArrayList<>();
     }
-           
+
+    /**
+     * Konstruktor zur Erstellung eines neuen Kunden
+     */
+    public Customer() {
+    }
+
     /**
      * Ruft den Namen des Kunden ab.
      *
@@ -88,7 +104,7 @@ public class Customer {
     public void setCustomer_number(Long customer_number) {
         this.customer_number = customer_number;
     }
-    
+
     /**
      * Fügt der Bestellhistorie des Kunden eine neue Produktbestellung hinzu.
      *
@@ -97,7 +113,7 @@ public class Customer {
     public void addOrder(Product_Order order) {
         order_list.add(order);
     }
-  
+
     /**
      * Ruft die dem Kunden zugeordnete Abholstation ab.
      *

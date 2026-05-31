@@ -40,6 +40,13 @@ public class Product {
         this.price = price;
         this.product_name = product_name;
     }
+    /**
+     * Konstruktor zur Erstellung eines neuen Produkts
+     */
+    public Product() {
+    }
+    
+    
        
     /**
      * Ruft die eindeutige Produktnummer (ID) ab.

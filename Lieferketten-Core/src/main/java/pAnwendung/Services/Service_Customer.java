@@ -4,10 +4,13 @@
  */
 package pAnwendung.Services;
 
+import java.util.ArrayList;
 import org.springframework.stereotype.Service;
 import pAnwendung.Controller.Controller_Customer.CustomerRequestDto;
+import pAnwendung.Controller.Controller_Customer.CustomerResponseDto;
 import pAnwendung.Entitäten.Customer;
 import pAnwendung.Entitäten.Pickup_Station;
+import pAnwendung.Entitäten.Product_Order;
 import pAnwendung.Repositorys.Customer_Repository;
 import pAnwendung.Repositorys.Pickup_Station_Repository;
 
@@ -54,12 +57,30 @@ public class Service_Customer {
 
     /**
      * Ruft alle im System registrierten Kunden ab.
-     *
+     * wandelt Kundenobjekte in Dtos um, insbesondere die Auftragsliste.
+     * Ansonsten entsteht ein undenldicher Referenzzyklus zwischen Kunde und Auftrag.
      * @return eine Liste aller Kunden als Iterable
      */
-    public Iterable<Customer> get_All() {
+    public Iterable<CustomerResponseDto> get_All() {
         Iterable<Customer> Customers = customer_repository.findAll();
-        return Customers;
+        ArrayList<CustomerResponseDto> Dto_Transformed_Customers=new ArrayList();
+        
+        for(Customer customer:Customers){
+            Long customer_number=customer.getCustomer_number();
+            String name=customer.getName();
+            Long pickup_station_number=customer.getOrder_pickup_station().getStation_number();
+            ArrayList<Long> Orders=new ArrayList();
+            
+            for(Product_Order order:customer.getOrder_list()){
+                Orders.add(order.getOrder_number());
+            }
+            
+            CustomerResponseDto transformed_customer= new CustomerResponseDto(customer_number,name,pickup_station_number,Orders);
+            Dto_Transformed_Customers.add(transformed_customer);
+        }
+        
+        
+        return Dto_Transformed_Customers;
     }
 
     /**
@@ -71,7 +92,7 @@ public class Service_Customer {
      */
     public Long create_Customer(CustomerRequestDto new_customer_dto) {
         Pickup_Station pickup_station = pickup_station_repository
-                .findById(new_customer_dto.Pickup_Station_number())
+                .findById(new_customer_dto.pickup_station_number())
                 .orElse(null);
 
         if (pickup_station != null) {

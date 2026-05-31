@@ -15,10 +15,10 @@ import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import pAnwendung.Controller.Controller_Customer.CustomerRequestDto;
+import pAnwendung.Controller.Controller_Product_Order.OrderRequestDto;
 import pAnwendung.Entitäten.Product;
 import pAnwendung.Entitäten.Pickup_Station;
-import pAnwendung.REST_Customer_Test.CustomerRequestDto;
-import pAnwendung.REST_Product_Order_Test.OrderRequestDto;
 import tools.jackson.databind.ObjectMapper;
 
 /**

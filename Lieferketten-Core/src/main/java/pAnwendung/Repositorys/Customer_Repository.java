@@ -9,7 +9,7 @@ import pAnwendung.Entitäten.Customer;
 
 
 /**
- *
+ * CRUD Repo für Kunden.
  * @author maxim
  */
 

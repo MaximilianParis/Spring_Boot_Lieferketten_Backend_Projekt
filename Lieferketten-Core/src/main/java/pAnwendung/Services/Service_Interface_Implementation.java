@@ -7,7 +7,10 @@ package pAnwendung.Services;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import pAnwendung.Controller.Controller_Customer.CustomerRequestDto;
+import pAnwendung.Controller.Controller_Customer.CustomerResponseDto;
 import pAnwendung.Controller.Controller_Product_Order.OrderRequestDto;
+import pAnwendung.Controller.Controller_Product_Order.OrderResponseDto;
+import pAnwendung.Controller.Controller_Route.Route_Calc_Response_Dto;
 import pAnwendung.Entitäten.Customer;
 import pAnwendung.Entitäten.Pickup_Station;
 import pAnwendung.Entitäten.Product;
@@ -66,7 +69,7 @@ public class Service_Interface_Implementation implements Service_Interface {
     }
 
     @Override
-    public Iterable<Customer> get_All_Customer() {
+    public Iterable<CustomerResponseDto> get_All_Customer() {
         return service_customer.get_All();
     }
 
@@ -106,7 +109,7 @@ public class Service_Interface_Implementation implements Service_Interface {
     }
 
     @Override
-    public Iterable<Product_Order> get_All_Product_Order() {
+    public Iterable<OrderResponseDto> get_All_Product_Order() {
         return service_product_order.get_All();
     }
 
@@ -126,7 +129,7 @@ public class Service_Interface_Implementation implements Service_Interface {
     }
 
     @Override
-    public List<Integer> calculate_Route() {
+    public Route_Calc_Response_Dto calculate_Route() {
         return service_route_calculator.calculate_Route();
     }
 

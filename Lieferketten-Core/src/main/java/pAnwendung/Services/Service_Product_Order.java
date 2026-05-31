@@ -7,6 +7,7 @@ package pAnwendung.Services;
 
 import org.springframework.stereotype.Service;
 import pAnwendung.Controller.Controller_Product_Order.OrderRequestDto;
+import pAnwendung.Controller.Controller_Product_Order.OrderResponseDto;
 import pAnwendung.Entitäten.Customer;
 import pAnwendung.Entitäten.Product;
 import pAnwendung.Entitäten.Product_Order;
@@ -63,8 +64,8 @@ public class Service_Product_Order {
      *
      * @return eine Liste aller Bestellungen als Iterable
      */
-    public Iterable<Product_Order> get_All() {
-        Iterable<Product_Order> Product_Orders = product_order_repository.findAll();
+    public Iterable<OrderResponseDto> get_All() {
+        Iterable<OrderResponseDto> Product_Orders = product_order_repository.findAllOrders();
         return Product_Orders;
     }
 

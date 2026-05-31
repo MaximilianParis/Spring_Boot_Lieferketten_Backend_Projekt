@@ -42,6 +42,13 @@ public class Pickup_Station {
     public Pickup_Station(String name) {
         this.name = name;
     }
+    /**
+     * Konstruktor zur Erstellung einer neuen Abholstation mit einem definierten Namen.
+     */
+    public Pickup_Station() {
+    }
+    
+    
 
     /**
      * Ruft die eindeutige Stationsnummer (ID) ab.

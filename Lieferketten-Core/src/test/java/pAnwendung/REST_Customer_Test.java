@@ -24,6 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import pAnwendung.Controller.Controller_Customer.CustomerRequestDto;
 import pAnwendung.Entitäten.Customer;
 import pAnwendung.Entitäten.Pickup_Station;
 import pAnwendung.Repositorys.Customer_Repository;
@@ -57,15 +58,7 @@ public class REST_Customer_Test {
     @Autowired
     private ObjectMapper objectMapper;
     
-    /**
-     * Lokales Datentransferobjekt (DTO) zur Repräsentation von Kundenanfragen im Test.
-     *
-     * @param name                  der Name des Kunden
-     * @param Pickup_Station_number die ID der zugeordneten Abholstation
-     */
-    public record CustomerRequestDto(String name, Long Pickup_Station_number) {
-
-    }
+    
 
     /**
      * Testet das Abrufen eines Kunden über seine ID.
@@ -127,13 +120,13 @@ public class REST_Customer_Test {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 // Erste Station (Index 0)
-                .andExpect(jsonPath("$[0].customer_number").value(1))
+                .andExpect(jsonPath("$[0].customer_number").value(c1.getCustomer_number()))
                 .andExpect(jsonPath("$[0].name").value("Michi"))
-                .andExpect(jsonPath("$[0].order_pickup_station.name").value("Haltern am See"))
+                .andExpect(jsonPath("$[0].pickup_station_number").value(pk1.getStation_number()))
                 // Zweite Station (Index 1)
-                .andExpect(jsonPath("$[1].customer_number").value(2))
+                .andExpect(jsonPath("$[1].customer_number").value(c2.getCustomer_number()))
                 .andExpect(jsonPath("$[1].name").value("Bob"))
-                .andExpect(jsonPath("$[1].order_pickup_station.name").value("Dülmen"));
+                .andExpect(jsonPath("$[1].pickup_station_number").value(pk2.getStation_number()));
     }
 
     /**

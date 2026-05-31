@@ -122,12 +122,12 @@ public class REST_Route_Test {
         // Route berechnen und Ergebnisse (Gesamtlänge 52, Pfad: 0 -> 1 -> 3 -> 2 -> 0) prüfen
         mockMvc.perform(get("/route/calculate"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0]").value(52))
-                .andExpect(jsonPath("$[1]").value(0))
-                .andExpect(jsonPath("$[2]").value(1))
-                .andExpect(jsonPath("$[3]").value(3))
-                .andExpect(jsonPath("$[4]").value(2))
-                .andExpect(jsonPath("$[5]").value(0));
+                .andExpect(jsonPath("$.duration").value(52))
+                .andExpect(jsonPath("$.Optimal_Edges[0].stationA").value(0))
+                .andExpect(jsonPath("$.Optimal_Edges[1].stationA").value(1))
+                .andExpect(jsonPath("$.Optimal_Edges[2].stationA").value(3))
+                .andExpect(jsonPath("$.Optimal_Edges[3].stationA").value(2))
+                .andExpect(jsonPath("$.Optimal_Edges[3].stationB").value(0));
         
         // 3. Fall: Zweite Testkonstellation (Verschobene Stations-IDs: 2, 3, 4, 5 bei identischen Distanzen)
         distances = new ArrayList<>();
@@ -144,11 +144,11 @@ public class REST_Route_Test {
         // Route berechnen und verschobene IDs (Gesamtlänge 52, Pfad: 2 -> 3 -> 5 -> 4 -> 2) prüfen
         mockMvc.perform(get("/route/calculate"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0]").value(52))
-                .andExpect(jsonPath("$[1]").value(2))
-                .andExpect(jsonPath("$[2]").value(3))
-                .andExpect(jsonPath("$[3]").value(5))
-                .andExpect(jsonPath("$[4]").value(4))
-                .andExpect(jsonPath("$[5]").value(2));
+                .andExpect(jsonPath("$.duration").value(52))
+                .andExpect(jsonPath("$.Optimal_Edges[0].stationA").value(2))
+                .andExpect(jsonPath("$.Optimal_Edges[1].stationA").value(3))
+                .andExpect(jsonPath("$.Optimal_Edges[2].stationA").value(5))
+                .andExpect(jsonPath("$.Optimal_Edges[3].stationA").value(4))
+                .andExpect(jsonPath("$.Optimal_Edges[3].stationB").value(2));
     }
 }

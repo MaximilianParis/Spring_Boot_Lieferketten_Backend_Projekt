@@ -63,6 +63,16 @@ public class Pickup_Station_Distance {
        
         this.distance = distance;
     }
+    
+    
+     /**
+     * Konstruktor zur Erstellung eines Distanzeintrags zwischen zwei Stationen.
+     */
+  
+    public Pickup_Station_Distance() {
+    }
+    
+    
 
     /**
      * Ruft die eindeutige ID des Distanzeintrags ab.

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import pAnwendung.Controller.Controller_Route.Route_Calc_Response_Dto;
 import pAnwendung.Repositorys.Pickup_Station_Distance_Repository;
 import pAnwendung.Repositorys.Pickup_Station_Distance_Repository.StationDistanceDto;
 
@@ -45,15 +46,15 @@ public class Service_Route_Calculator {
 
     /**
      * Berechnet die optimale Rundreise (TSP) über alle relevanten Abholstationen.
-     * 
+     * <p>
      * Die Methode transformiert die flache Liste aus der Datenbank in eine quadratische 
      * Distanzmatrix, übergibt diese an den TSP-Solver und transformiert die resultierenden 
      * Indizes wieder zurück in die echten Stationsnummern.
-     * 
+     * </p>
      *
      * @return eine Liste von Ganzzahlen (IDs/Stationsnummern), die die optimale Reihenfolge der Route darstellen
      */
-    public List<Integer> calculate_Route() {
+    public Route_Calc_Response_Dto calculate_Route() {
         List<StationDistanceDto> stations = pickup_station_distance_repository.findRelevantDistances();
         if (!stations.isEmpty()) {
 
@@ -90,15 +91,20 @@ public class Service_Route_Calculator {
 
             // Ausführen des TSP-Solvers
             int[] path = Algorithms.tsp_solver(matrix, n);
-
-            // Rücktransformation der berechneten Pfad-Indizes in reale Stationsnummern
-            for (int i = 1; i <= n + 1; i++) {
-                path[i] = backtransform[path[i]];
+                       
+            ArrayList<StationDistanceDto> Used_Edges= new ArrayList(n);
+            
+            for(int i=2;i<=n+1;i++){
+                Long stationA=(long)(backtransform[path[i-1]]);
+                Long stationB=(long)(backtransform[path[i]]);
+                StationDistanceDto cur= new StationDistanceDto(stationA,stationB,matrix[path[i-1]][path[i]]);
+                Used_Edges.add(cur);
             }
 
-            return Arrays.stream(path).boxed().toList();
+            return new Route_Calc_Response_Dto((long)path[0],Used_Edges);
         }
 
-        return new ArrayList();
+        return new Route_Calc_Response_Dto((long)-1,new ArrayList());
     }
+     
 }

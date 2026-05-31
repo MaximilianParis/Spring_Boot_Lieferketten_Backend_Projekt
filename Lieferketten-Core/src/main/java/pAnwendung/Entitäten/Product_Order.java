@@ -45,6 +45,13 @@ public class Product_Order {
         this.ordered_product = ordered_product;
     }
     
+     /**
+     * Konstruktor zur Erstellung einer neuen Produktbestellung.
+     */
+    public Product_Order() {
+    }
+         
+    
     /**
      * Ruft die eindeutige Bestellnummer (ID) ab.
      *
